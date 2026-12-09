@@ -1,0 +1,17 @@
+{
+  "name": "botswana-passport-booking",
+  "version": "1.0.0",
+  "description": "Passport and Omang appointment booking system for Botswana, with an officer dashboard, SMS notifications and English/Setswana support",
+  "author": "Mililani Rakhetsi",
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

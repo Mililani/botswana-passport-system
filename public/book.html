@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an appointment · Passport &amp; Omang</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-title-key="b.title.page">
+  <header class="hero compact">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <img src="/img/logo.svg" alt="">
+        <div><strong data-i18n="brand.title">Passport &amp; Omang Booking</strong><span data-i18n="brand.sub">Botswana · Online appointments</span></div>
+      </a>
+      <nav class="site-nav">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/book" class="active" data-i18n="nav.book">Book appointment</a>
+        <a href="/status" data-i18n="nav.status">Check status</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Puo">
+        <button type="button" data-set-lang="en">English</button>
+        <button type="button" data-set-lang="tn">Setswana</button>
+      </div>
+    </div>
+    <div class="hero-content">
+      <span class="eyebrow rise" data-i18n="b.eyebrow">Online booking</span>
+      <h1 class="rise d1" data-i18n="b.title">Book your appointment</h1>
+      <p class="lead rise d2"><span data-i18n="b.lead">Complete the five steps below.</span> <a href="/#how" data-i18n="b.help">How does it work?</a></p>
+      <div class="quick-links rise d3" id="quick-links">
+        <button type="button" class="btn" data-doc="passport" data-type="renewal">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>
+          <span><span data-i18n="doc.passport">Passport</span> · <span data-i18n="type.passport.renewal">Renewal</span></span>
+        </button>
+        <button type="button" class="btn light" data-doc="omang" data-type="renewal">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16a3 3 0 0 1 5 0"/><path d="M14 10h4M14 13h3"/></svg>
+          <span>Omang · <span data-i18n="type.omang.renewal">Renewal</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="flag-stripe"></div>
+  </header>
+
+  <main class="page">
+    <section id="booking-section">
+      <div id="form-alert" class="alert" hidden role="alert"></div>
+
+      <form id="booking-form" novalidate>
+        <div class="card">
+          <h2><span class="step">1</span> <span data-i18n="s1">What do you need?</span></h2>
+          <div class="choices" role="radiogroup" aria-label="Service">
+            <label class="choice">
+              <input type="radio" name="document_type" value="passport">
+              <span class="choice-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></span>
+              <span><strong data-i18n="doc.passport">Passport</strong><small data-i18n="doc.passport.short">New, renewal or replacement</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="document_type" value="omang">
+              <span class="choice-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16a3 3 0 0 1 5 0"/><path d="M14 10h4M14 13h3"/></svg></span>
+              <span><strong data-i18n="doc.omang">Omang</strong><small data-i18n="doc.omang.short">National Identity Card</small></span>
+            </label>
+          </div>
+          <span class="error-text" data-for="document_type"></span>
+
+          <div class="grid service-fields" id="service-fields" hidden>
+            <div class="field"><label for="application_type" data-i18n="f.app_type">Application type</label><select id="application_type" name="application_type" required><option value="" data-i18n="select">Select…</option></select><span class="error-text"></span></div>
+            <div class="field" id="doc-no-field" hidden><label for="current_document_no"><span data-i18n="f.current_passport_no">Current passport number</span> <span class="hint" id="doc-no-hint"></span></label><input id="current_document_no" name="current_document_no" maxlength="15" autocomplete="off" placeholder="BN1234567"><span class="error-text"></span></div>
+            <div class="field" id="expiry-field" hidden><label for="current_doc_expiry" id="expiry-label">Expiry date</label><input id="current_doc_expiry" name="current_doc_expiry" type="date"><span class="error-text"></span></div>
+          </div>
+          <div id="renewal-status" class="alert" hidden aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">2</span> <span data-i18n="s2">Personal details</span></h2>
+          <div class="grid">
+            <div class="field"><label for="first_name" data-i18n="f.first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required maxlength="60"><span class="error-text"></span></div>
+            <div class="field"><label for="middle_names"><span data-i18n="f.middle">Middle name(s)</span> <span class="hint" data-i18n="optional">optional</span></label><input id="middle_names" name="middle_names" autocomplete="additional-name" maxlength="100"><span class="error-text"></span></div>
+            <div class="field"><label for="surname" data-i18n="f.surname">Surname</label><input id="surname" name="surname" autocomplete="family-name" required maxlength="60"><span class="error-text"></span></div>
+            <div class="field" id="omang-field"><label for="omang"><span data-i18n="f.omang">Omang number</span> <span class="hint" data-i18n="digits9">9 digits</span></label><input id="omang" name="omang" inputmode="numeric" maxlength="9" required placeholder="000000000"><span class="error-text"></span></div>
+            <div class="field" id="birthcert-field" hidden><label for="birth_certificate_no"><span data-i18n="f.birthcert">Birth certificate number</span> <span class="hint" data-i18n="birthcert.hint">you do not have an Omang yet</span></label><input id="birth_certificate_no" name="birth_certificate_no" maxlength="20" autocomplete="off"><span class="error-text"></span></div>
+            <div class="field"><label for="date_of_birth" data-i18n="f.dob">Date of birth</label><input id="date_of_birth" name="date_of_birth" type="date" required><span class="error-text"></span></div>
+            <div class="field"><label for="place_of_birth" data-i18n="f.pob">Place of birth</label><input id="place_of_birth" name="place_of_birth" required maxlength="80"><span class="error-text"></span></div>
+            <div class="field">
+              <label id="gender-label" data-i18n="f.gender">Gender</label>
+              <div class="radio-row" role="radiogroup" aria-labelledby="gender-label">
+                <label><input type="radio" name="gender" value="M"> <span data-i18n="male">Male</span></label>
+                <label><input type="radio" name="gender" value="F"> <span data-i18n="female">Female</span></label>
+              </div>
+              <span class="error-text" data-for="gender"></span>
+            </div>
+          </div>
+
+          <div id="guardian-section" hidden>
+            <br>
+            <div class="alert info" data-i18n="minor.note">The applicant is under 18.</div>
+            <div class="grid">
+              <div class="field"><label for="guardian_name" data-i18n="f.guardian_name">Parent / guardian full name</label><input id="guardian_name" name="guardian_name" maxlength="120"><span class="error-text"></span></div>
+              <div class="field"><label for="guardian_omang" data-i18n="f.guardian_omang">Parent / guardian Omang number</label><input id="guardian_omang" name="guardian_omang" inputmode="numeric" maxlength="9"><span class="error-text"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">3</span> <span data-i18n="s3">Contact details</span></h2>
+          <div class="grid">
+            <div class="field"><label for="phone"><span data-i18n="f.phone">Mobile number</span> <span class="hint" data-i18n="phone.hint">SMS updates are sent here</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="71 234 567" required><span class="error-text"></span></div>
+            <div class="field"><label for="email"><span data-i18n="f.email">Email</span> <span class="hint" data-i18n="optional">optional</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><span class="error-text"></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">4</span> <span data-i18n="s4">Appointment</span></h2>
+          <div class="grid">
+            <div class="field"><label for="office" data-i18n="f.office">Office</label><select id="office" name="office" required><option value="" data-i18n="office.select">Select an office…</option></select><span class="error-text"></span></div>
+            <div class="field"><label for="appointment_date"><span data-i18n="f.date">Date</span> <span class="hint" data-i18n="weekdays">weekdays only</span></label><input id="appointment_date" name="appointment_date" type="date" required><span class="error-text"></span></div>
+            <div class="field span-2">
+              <label data-i18n="f.time">Time slot</label>
+              <div id="slot-message" class="hint"></div>
+              <div id="slots" class="slots"></div>
+              <span class="error-text" data-for="appointment_time"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">5</span> <span data-i18n="s5">Review and submit</span></h2>
+          <div class="check">
+            <input type="checkbox" id="consent" name="consent">
+            <label for="consent" data-i18n="consent">I confirm the information above is correct.</label>
+          </div>
+          <span class="error-text" data-for="consent"></span>
+          <div class="actions">
+            <button class="btn lg dark" type="submit" id="submit-btn" data-i18n="submit">Submit booking</button>
+            <span class="hint" data-i18n="submit.hint">You will receive a reference number and an SMS confirmation.</span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="success-section" class="card success-panel" hidden aria-live="polite">
+      <div class="success-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h1 data-i18n="success.title">Booking received</h1>
+      <p class="hint" data-i18n="success.refIs">Your booking reference is</p>
+      <div class="ref" id="success-ref"></div>
+      <dl class="summary" id="success-summary"></dl>
+      <div class="alert info" id="success-sms"></div>
+      <p class="hint" data-i18n="success.keep">Keep your reference number.</p>
+      <div class="actions">
+        <a class="btn secondary" href="/status" id="status-link" data-i18n="nav.status">Check status</a>
+        <a class="btn dark" href="/book" data-i18n="success.another">Make another booking</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-i18n="footer">Passport &amp; Omang booking system</footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

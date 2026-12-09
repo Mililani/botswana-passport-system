@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Officer Sign In · Passport &amp; Omang Administration</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-body">
+  <aside class="login-side">
+    <a class="brand" href="/admin">
+      <img src="/img/logo.svg" alt="">
+      <div><strong>Passport &amp; Omang</strong><span>Administration</span></div>
+    </a>
+    <div>
+      <h1>Review bookings and keep applicants informed.</h1>
+      <p>Approve or decline appointments, set completion deadlines and send SMS updates, all in one place.</p>
+    </div>
+    <small>Authorised officers only. All activity is recorded in the audit log.</small>
+  </aside>
+
+  <main class="login-main">
+    <form id="login-form" class="login-card" novalidate>
+      <h2>Welcome back</h2>
+      <p class="hint">Sign in with your officer account.</p>
+      <div id="login-alert" class="alert" hidden role="alert"></div>
+      <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn lg" type="submit" id="login-btn">Sign in</button>
+    </form>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passport &amp; Omang Administration Dashboard</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="shell" hidden>
+    <aside class="sidebar">
+      <a class="side-brand" href="/admin">
+        <img src="/img/logo.svg" alt="">
+        <div><strong>Passport &amp; Omang</strong><span>Administration</span></div>
+      </a>
+
+      <div>
+        <div class="side-label">Workspace</div>
+        <nav class="side-nav" aria-label="Dashboard sections">
+          <button type="button" data-view="overview" class="active">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Overview
+          </button>
+          <button type="button" data-view="applications">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Applications <span class="count" id="nav-pending" hidden></span>
+          </button>
+          <button type="button" data-view="sms">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+            SMS log
+          </button>
+          <button type="button" data-view="audit" id="nav-audit" hidden>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            Audit log
+          </button>
+        </nav>
+      </div>
+
+      <div class="side-user">
+        <div class="avatar" id="user-avatar"></div>
+        <div><strong id="user-name"></strong><span id="user-role"></span></div>
+        <button class="icon-btn" id="logout-btn" type="button" title="Sign out" aria-label="Sign out">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Overview -->
+      <section data-panel="overview">
+        <div class="page-head">
+          <div><h1>Overview</h1><p id="today-label">Bookings at a glance</p></div>
+          <button class="btn secondary small" type="button" id="refresh-overview">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh
+          </button>
+        </div>
+        <div id="overview-alerts"></div>
+        <div class="stats" id="stats"></div>
+        <div class="card">
+          <div class="actions"><h2>Renewals to prioritise</h2><span class="hint" id="urgent-hint"></span></div>
+          <div id="urgent"></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h2>Today's appointments</h2>
+            <div id="todays"></div>
+          </div>
+          <div class="card">
+            <h2>By service</h2>
+            <div id="by-document"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Bookings by office</h2>
+          <div id="by-office"></div>
+        </div>
+      </section>
+
+      <!-- Applications -->
+      <section data-panel="applications" hidden>
+        <div class="page-head"><div><h1>Applications</h1><p>Review, approve or decline bookings. Click a row to open it.</p></div></div>
+        <form class="filters" id="filters">
+          <select name="status" aria-label="Status">
+            <option value="pending">Pending review</option>
+            <option value="approved">Approved</option>
+            <option value="declined">Declined</option>
+            <option value="completed">Completed</option>
+            <option value="expired">Expired</option>
+            <option value="">All statuses</option>
+          </select>
+          <select name="document" aria-label="Service">
+            <option value="">All services</option>
+            <option value="passport">Passport</option>
+            <option value="omang">Omang</option>
+          </select>
+          <select name="type" aria-label="Application type">
+            <option value="">All application types</option>
+            <option value="renewal">Renewals</option>
+            <option value="new">New / first issue</option>
+            <option value="replacement_lost">Lost or stolen</option>
+            <option value="replacement_damaged">Damaged</option>
+            <option value="pages_full">Pages full (passport)</option>
+          </select>
+          <select name="office" aria-label="Office"><option value="">All offices</option></select>
+          <input type="date" name="date" aria-label="Appointment date">
+          <input type="search" name="q" placeholder="Search reference, name, ID or phone" aria-label="Search">
+          <button class="btn small" type="submit">Search</button>
+          <button class="btn secondary small" type="reset">Clear</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference</th><th>Applicant</th><th>ID number</th><th>Service</th><th>Office</th><th>Appointment</th><th>Status</th><th>Booked</th></tr></thead>
+            <tbody id="app-rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="pager-info"></span>
+          <span class="actions">
+            <button class="btn secondary small" type="button" id="prev-page">Previous</button>
+            <button class="btn secondary small" type="button" id="next-page">Next</button>
+          </span>
+        </div>
+      </section>
+
+      <!-- SMS log -->
+      <section data-panel="sms" hidden>
+        <div class="page-head">
+          <div><h1>SMS log</h1><p>Every message sent to applicants, including failures.</p></div>
+          <button class="btn secondary small" type="button" id="refresh-sms">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sent</th><th>Reference</th><th>Type</th><th>To</th><th>Message</th><th>Status</th></tr></thead>
+            <tbody id="sms-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Audit log -->
+      <section data-panel="audit" hidden>
+        <div class="page-head">
+          <div><h1>Audit log</h1><p>Officer sign-ins, record views and decisions.</p></div>
+          <button class="btn secondary small" type="button" id="refresh-audit">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>When</th><th>Officer</th><th>Action</th><th>Reference</th><th>Details</th><th>IP</th></tr></thead>
+            <tbody id="audit-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="app-dialog" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <h2 id="dlg-title">Application</h2>
+      <span id="dlg-status"></span>
+      <button class="btn secondary small close" type="button" id="dlg-close">Close</button>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
